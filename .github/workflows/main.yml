@@ -1,4 +1,3 @@
-
 name: Build RAID AI APK
 
 on:
@@ -9,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -18,16 +17,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Find Android project
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract project
         run: |
-          unzip -o "*.zip" -d project
-          find project -name gradlew -type f
+          mkdir -p project
+          for z in *.zip; do
+            [ -e "$z" ] && unzip -oq "$z" -d project
+          done
 
       - name: Build APK
         run: |
-          cd "$(dirname "$(find project -name gradlew -type f | head -1)")"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          FILE=$(find project -name settings.gradle.kts -o -name settings.gradle | head -1)
+          if [ -z "$FILE" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+          cd "$(dirname "$FILE")"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
