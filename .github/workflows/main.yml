@@ -25,11 +25,11 @@ jobs:
       - name: Extract latest project
         run: |
           mkdir -p project
-          unzip -oq "RAID_AI_Prototype_0.2.zip" -d project
+          unzip -oq "RAID_AI_Prototype_0.2_internet_ready.zip" -d project
 
       - name: Build APK
         run: |
-          FILE=$(find project \( -name settings.gradle.kts -o -name settings.gradle \) -type f | head -1)
+          FILE=$(find project -name settings.gradle.kts -o -name settings.gradle | head -1)
           if [ -z "$FILE" ]; then
             echo "Gradle project not found"
             exit 1
