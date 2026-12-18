@@ -22,16 +22,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name: Extract latest project
         run: |
           mkdir -p project
-          for z in *.zip; do
-            [ -e "$z" ] && unzip -oq "$z" -d project
-          done
+          unzip -oq "RAID_AI_Prototype_0.2.zip" -d project
 
       - name: Build APK
         run: |
-          FILE=$(find project -name settings.gradle.kts -o -name settings.gradle | head -1)
+          FILE=$(find project \( -name settings.gradle.kts -o -name settings.gradle \) -type f | head -1)
           if [ -z "$FILE" ]; then
             echo "Gradle project not found"
             exit 1
