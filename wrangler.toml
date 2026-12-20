@@ -1,3 +1,12 @@
 name = "raid-ai-api"
 main = "worker.js"
 compatibility_date = "2026-12-18"
+[vars]
+FIREBASE_PROJECT_ID = "rbichou"
+
+[[kv.namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "0fedce44d5d2488dbe02ca68bb9271f1"
+
+[ai]
+binding = "AI"
